@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"net"
 	"net/http"
 
 	"de-mala-pronta-api/conexao"
@@ -11,6 +12,11 @@ import (
 )
 
 func main() {
+	listener, err := net.Listen("tcp", ":8080")
+	if err != nil {
+		log.Fatal("erro ao iniciar o servidor na porta 8080: ", err)
+	}
+
 	db, err := conexao.Abrir("de-mala-pronta.db")
 	if err != nil {
 		log.Fatal("erro ao abrir o banco: ", err)
@@ -28,5 +34,5 @@ func main() {
 	rotas := controladores.Rotas(viagemControlador, destinoControlador, despesaControlador)
 
 	log.Println("Servidor em http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", rotas))
+	log.Fatal(http.Serve(listener, rotas))
 }
