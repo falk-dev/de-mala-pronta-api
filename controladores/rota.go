@@ -3,6 +3,7 @@ package controladores
 import (
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"strconv"
 
@@ -58,6 +59,7 @@ func tratarErro(w http.ResponseWriter, err error) {
 	case errors.Is(err, servicos.ErrConflito):
 		responderErro(w, http.StatusConflict, err.Error())
 	default:
+		log.Printf("erro interno na API: %v", err)
 		responderErro(w, http.StatusInternalServerError, "erro interno")
 	}
 }
