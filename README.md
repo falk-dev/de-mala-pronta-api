@@ -43,6 +43,56 @@ go run main.go
 
 Acesse http://localhost:8080. O banco `de-mala-pronta.db` é criado automaticamente na primeira execução.
 
+## Testes de navegador
+
+Com Node.js 20 ou superior, instale o Playwright e o Chromium na raiz do projeto:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+Com a aplicação rodando em `http://localhost:8080`, execute em outro terminal:
+
+```sh
+node tests/testcase-studio/WEB-01.spec.js
+node tests/testcase-studio/WEB-02.spec.js
+node tests/testcase-studio/WEB-03.spec.js
+node tests/testcase-studio/WEB-04.spec.js
+node tests/testcase-studio/WEB-05.spec.js
+node tests/testcase-studio/WEB-06.spec.js
+node tests/testcase-studio/WEB-07.spec.js
+node tests/testcase-studio/WEB-08.spec.js
+```
+
+## Apresentação completa
+
+Com a aplicação e as dependências instaladas, execute o roteiro de apresentação:
+
+```sh
+./apresentar.sh
+```
+
+Para aguardar uma confirmação antes e depois de cada cenário:
+
+```sh
+./apresentar.sh --pausar
+```
+
+Para tornar os preenchimentos e cliques mais lentos e fáceis de acompanhar:
+
+```sh
+./apresentar.sh --lento
+```
+
+Também é possível configurar o atraso de cada ação em milissegundos:
+
+```sh
+./apresentar.sh --lento 800
+```
+
+O script inicia o próprio servidor, executa os cenários WEB-01 a WEB-08 em ordem e encerra esse servidor ao terminar. Se a porta 8080 já estiver ocupada (por exemplo, por `go run main.go`), encerre o servidor anterior antes de iniciar a apresentação. O script não limpa o banco `de-mala-pronta.db` automaticamente. Se precisar substituir o arquivo do banco, faça isso com o servidor parado.
+
 ## Endpoints
 
 | Método | Rota | Descrição |
